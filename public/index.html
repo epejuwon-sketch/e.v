@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>ULTRON OS</title>
+  <meta name="description" content="ULTRON OS — a personal AI operating system. It thinks, it drafts, and it asks before it acts.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%2346e0ff' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%2346e0ff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css?v=4">
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true">
+    <div class="backdrop__grid"></div>
+    <div class="backdrop__glow backdrop__glow--a"></div>
+    <div class="backdrop__glow backdrop__glow--b"></div>
+    <div class="backdrop__scan"></div>
+  </div>
+
+  <div id="boot" class="boot">
+    <div class="orb orb--sm"></div>
+    <p class="boot__text">establishing link</p>
+  </div>
+
+  <!-- ---------------------------------------------------------------- auth -->
+  <section id="auth" class="auth" hidden>
+    <div class="auth__panel">
+      <div class="auth__brand">
+        <div class="orb"></div>
+        <h1 class="wordmark">ULTRON<span>OS</span></h1>
+        <p class="tagline">A personal AI operating system.<br>It thinks. It drafts. It asks before it acts.</p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Sign in or create an account">
+        <button class="tab is-active" type="button" data-auth-tab="login" role="tab">Sign in</button>
+        <button class="tab" type="button" data-auth-tab="register" role="tab">Create account</button>
+      </div>
+
+      <form id="auth-form" class="stack" novalidate>
+        <label class="field">
+          <span class="field__label">Email</span>
+          <input class="input" type="email" id="auth-email" name="email" required autocomplete="email" placeholder="you@example.com">
+        </label>
+        <label class="field">
+          <span class="field__label">Password</span>
+          <input class="input" type="password" id="auth-password" name="password" required minlength="10" autocomplete="current-password" placeholder="at least 10 characters">
+        </label>
+        <label class="field" id="invite-field" hidden>
+          <span class="field__label">Invite code</span>
+          <input class="input" type="text" id="auth-invite" name="inviteCode" autocomplete="off" placeholder="provided by the owner">
+        </label>
+        <button class="btn btn--primary btn--wide" type="submit" id="auth-submit">Sign in</button>
+        <p class="hint" id="auth-hint">The first account becomes the owner of this system.</p>
+        <p class="alert alert--error" id="auth-error" hidden></p>
+      </form>
+    </div>
+    <p class="auth__foot">Nothing leaves this server except a request to the reasoning model.</p>
+  </section>
+
+  <!-- ---------------------------------------------------------------- app -->
+  <div id="app" class="app" hidden>
+    <aside class="rail">
+      <div class="rail__brand">
+        <div class="orb orb--sm"></div>
+        <span class="wordmark wordmark--sm">ULTRON<span>OS</span></span>
+      </div>
+
+      <nav class="nav" aria-label="Sections">
+        <button class="nav__item is-active" data-view="command"><span class="nav__icon">◉</span><span>Command</span></button>
+        <button class="nav__item" data-view="speech"><span class="nav__icon">◎</span><span>Speech</span></button>
+        <button class="nav__item" data-view="agents"><span class="nav__icon">◈</span><span>Agents</span></button>
+        <button class="nav__item" data-view="news"><span class="nav__icon">◫</span><span>News</span></button>
+        <button class="nav__item" data-view="trading"><span class="nav__icon">↗</span><span>Trading</span></button>
+        <button class="nav__item" data-view="wellbeing"><span class="nav__icon">♥</span><span>Wellbeing</span></button>
+        <button class="nav__item" data-view="prayer"><span class="nav__icon">☪</span><span>Prayer</span></button>
+        <button class="nav__item" data-view="finance"><span class="nav__icon">¤</span><span>Finance</span></button>
+        <button class="nav__item" data-view="shopping"><span class="nav__icon">▤</span><span>Shopping</span></button>
+        <button class="nav__item" data-view="devices"><span class="nav__icon">▣</span><span>Devices</span></button>
+        <span class="nav__rule" aria-hidden="true"></span>
+        <button class="nav__item" data-view="terminal"><span class="nav__icon">▚</span><span>Terminal</span></button>
+        <button class="nav__item" data-view="chat"><span class="nav__icon">◍</span><span>E.V.</span></button>
+        <button class="nav__item" data-view="tasks"><span class="nav__icon">⌁</span><span>Tasks</span><i class="nav__badge" id="task-badge" hidden></i></button>
+        <button class="nav__item" data-view="connections"><span class="nav__icon">⇄</span><span>Connections</span></button>
+        <button class="nav__item" data-view="memory"><span class="nav__icon">◉</span><span>Memory</span></button>
+        <button class="nav__item" data-view="search"><span class="nav__icon">⌕</span><span>Search</span></button>
+        <button class="nav__item" data-view="briefing"><span class="nav__icon">☀</span><span>Briefing</span></button>
+        <button class="nav__item" data-view="status"><span class="nav__icon">▤</span><span>Status</span></button>
+        <button class="nav__item" data-view="audit"><span class="nav__icon">≡</span><span>Audit</span></button>
+      </nav>
+
+      <div class="rail__foot">
+        <div class="who">
+          <span class="who__dot"></span>
+          <div class="who__text">
+            <span id="who-email">—</span>
+            <span class="who__role" id="who-role"></span>
+          </div>
+        </div>
+        <button class="btn btn--ghost btn--sm" id="sign-out" type="button">Sign out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar__left">
+          <h2 id="view-title">Terminal</h2>
+          <p id="view-sub" class="topbar__sub">Master control</p>
+        </div>
+        <div class="topbar__right">
+          <button class="mic-btn" id="mic-btn" type="button" title="Talk to E.V. — opens the Speech page" aria-label="Open speech and start listening">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+              <rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <button class="pill status-pill" id="system-pill" type="button" title="System health — open Status for detail">checking…</button>
+          <span class="pill" id="model-pill">checking brain…</span>
+          <span class="clock" id="clock">--:--</span>
+          <button class="btn btn--ghost btn--sm rail-toggle" id="rail-toggle" type="button" aria-label="Menu">☰</button>
+        </div>
+      </header>
+
+      <div id="views" class="views"></div>
+    </main>
+  </div>
+
+  <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
