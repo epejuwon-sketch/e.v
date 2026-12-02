@@ -1,0 +1,15 @@
+node_modules/
+ultron.db
+ultron.db-shm
+ultron.db-wal
+*.log
+.env
+.env.*
+.DS_Store
+
+# Chat artifacts / screenshots (not project source)
+files/
+
+# VAULT master key and key files (never committed)
+.ultron/
+*.key

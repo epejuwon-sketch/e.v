@@ -1,0 +1,21 @@
+{
+  "name": "ultron-os",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ULTRON OS - a personal AI operating system. Zero dependencies: node:http + node:sqlite.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node --watch server.mjs",
+    "verify": "node verify.mjs"
+  },
+  "keywords": [
+    "assistant",
+    "agents",
+    "sqlite"
+  ],
+  "license": "MIT"
+}
